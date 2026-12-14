@@ -1,0 +1,19 @@
+# Fluxa na Netlify (lançamento com custo zero)
+#
+# A Netlify detecta o Next.js (>= 13.5) e aplica automaticamente o
+# adaptador oficial OpenNext (@netlify/plugin-nextjs), que roda App Router,
+# Server Actions, rotas de API (incl. o webhook do Asaas) e o proxy/middleware.
+# Por isso NÃO fixamos [[plugins]] aqui: a documentação oficial recomenda
+# deixar a Netlify atualizar o adaptador a cada build.
+# Docs: https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/
+#
+# Variáveis de ambiente (incl. segredos) NÃO vão neste arquivo: cadastre em
+# Netlify > Project configuration > Environment variables. Depois de mudar
+# qualquer variável, faça um novo deploy para ela valer.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
